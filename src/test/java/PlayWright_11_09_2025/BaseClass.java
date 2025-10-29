@@ -5,6 +5,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
 import java.awt.*;
+import java.nio.file.Paths;
 
 public class BaseClass {
     protected Playwright playwright;
@@ -17,6 +18,10 @@ public class BaseClass {
         playwright = Playwright.create();
         browser = playwright.chromium().launch(
                 new BrowserType.LaunchOptions().setHeadless(false)
+        );
+        context = browser.newContext(new Browser.NewContextOptions()
+                .setRecordVideoDir(Paths.get("videos/")) // folder to store videos
+                .setRecordVideoSize(1280, 720) // optional video resolution
         );
         context = browser.newContext(new Browser.NewContextOptions()
                 .setPermissions(java.util.List.of("geolocation"))); // allow location
