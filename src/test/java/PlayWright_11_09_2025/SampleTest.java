@@ -11,12 +11,12 @@ public class SampleTest extends BaseClass {
         BBPS_Electricity bbps = new BBPS_Electricity(page);
 
         // ✅ Step 2: Login
-        page.pause(); // for debugging
+    // for debugging
         loginPage.login("swiftdemo", "Merc@123");
         page.waitForTimeout(2000);
 
         // ✅ Step 3: Open BBPS Section
-        page.pause();
+
         bbps.openBBPSMenu();
         page.waitForTimeout(2000);
         bbps.selectBBPSAdhoc();
