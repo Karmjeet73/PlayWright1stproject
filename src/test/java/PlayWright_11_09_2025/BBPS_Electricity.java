@@ -18,6 +18,8 @@ public class BBPS_Electricity {
     private String Instant_Radio_Button = "//input[@id='ContentPlaceHolder1_rbtn_InstantPayment']";
     private String PayButton = "#ContentPlaceHolder1_btn_FundTransfer";
     private String OkButton = "//*[@id='alertify-ok']";
+    private String MyDashBoard="//*[@id=\"MainMenu\"]/ul/li[1]/a";
+    private String MyDashBoard2="//*[@id=\"MainMenu:submenu:2\"]/li[2]/a";
 
     public BBPS_Electricity(Page page) {
         this.page = page;
@@ -63,8 +65,12 @@ public class BBPS_Electricity {
         page.click(Submit);
         page.click(Instant_Radio_Button);
         page.click(PayButton);
-
         page.waitForSelector(OkButton);
         page.click(OkButton);
+        page.hover(MyDashBoard);
+        page.click(MyDashBoard);
+        page.click(MyDashBoard2);
+
+
     }
 }

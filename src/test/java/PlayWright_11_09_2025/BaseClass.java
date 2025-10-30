@@ -19,10 +19,7 @@ public class BaseClass {
         browser = playwright.chromium().launch(
                 new BrowserType.LaunchOptions().setHeadless(false)
         );
-        context = browser.newContext(new Browser.NewContextOptions()
-                .setRecordVideoDir(Paths.get("videos/")) // folder to store videos
-                .setRecordVideoSize(1280, 720) // optional video resolution
-        );
+
         context = browser.newContext(new Browser.NewContextOptions()
                 .setPermissions(java.util.List.of("geolocation"))); // allow location
         page = context.newPage();

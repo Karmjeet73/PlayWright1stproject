@@ -28,6 +28,7 @@ public class ExtentManager {
         extent.setSystemInfo("Environment", "QA");
         extent.setSystemInfo("Browser", "Chrome");
         extent.setSystemInfo("OS", "Windows 11");
+        extent.setSystemInfo("CompanyName", "QuickSun Technology");
 
         return extent;
     }
