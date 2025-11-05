@@ -3,7 +3,6 @@ package PlayWright_11_09_2025;
 import com.microsoft.playwright.*;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-
 import java.awt.*;
 import java.nio.file.Paths;
 
@@ -20,9 +19,17 @@ public class BaseClass {
                 new BrowserType.LaunchOptions().setHeadless(false)
         );
 
-        context = browser.newContext(new Browser.NewContextOptions()
-                .setPermissions(java.util.List.of("geolocation"))); // allow location
+        // ✅ Use class-level context variable (not local)
+        context = browser.newContext(
+                new Browser.NewContextOptions()
+                        .setRecordVideoDir(Paths.get("videos/")) // Folder for videos
+                        .setRecordVideoSize(1280, 720)          // Optional resolution
+                        .setPermissions(java.util.List.of("geolocation")) // Allow location
+        );
+
         page = context.newPage();
+
+        // ✅ Set viewport size (fullscreen)
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         page.setViewportSize(screenSize.width, screenSize.height);
     }
@@ -30,12 +37,22 @@ public class BaseClass {
     @AfterMethod
     public void tearDown() {
         try {
-            // wait for 10 seconds before closing
-            Thread.sleep(100000);
+            Thread.sleep(5000); // optional wait for final actions to be captured
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
-        browser.close();
-        playwright.close();
+
+        // ✅ Close context first (to save video)
+        if (context != null) {
+            context.close(); // Video gets written here
+        }
+
+        if (browser != null) {
+            browser.close();
+        }
+
+        if (playwright != null) {
+            playwright.close();
+        }
     }
 }

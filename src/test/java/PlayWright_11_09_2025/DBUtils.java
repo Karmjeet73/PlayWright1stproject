@@ -37,6 +37,7 @@ public class DBUtils {
         String query = "SELECT TOP 1 TransactionID, RechargeMobileNo, SPKey, RechargeAmount, " +
                 "Response, ResponseStatus, Account, Optional7, DepositorName, DepositorMobileNo, TypeOfPayment, * " +
                 "FROM RechargeTxnDetails ORDER BY DTCreatedDate DESC";
+//        String query1="SELECT TOP 1 FROM RechargeTxnDetails ORDER BY DTCreatedDate DESC";
 
         try (Connection conn = DriverManager.getConnection(url, user, password);
              Statement stmt = conn.createStatement();
@@ -58,6 +59,7 @@ public class DBUtils {
                 System.out.println("DepositorMobileNo: " + rs.getString("DepositorMobileNo"));
                 System.out.println("TypeOfPayment: " + rs.getString("TypeOfPayment"));
                 System.out.println("CreatedDate: " + rs.getTimestamp("DTCreatedDate"));
+//                System.out.println(query1);
             } else {
                 System.out.println("No records found in RechargeTxnDetails.");
             }
