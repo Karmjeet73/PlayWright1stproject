@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-11-03T10:58:47 IST" name="Default suite" finished-at="2025-11-03T11:00:36 IST" duration-ms="108889">
+    <groups>
+    </groups>
+    <test started-at="2025-11-03T10:58:47 IST" name="Default test" finished-at="2025-11-03T11:00:36 IST" duration-ms="108889">
+      <class name="PlayWright_11_09_2025.SampleTest">
+        <test-method is-config="true" signature="setUp()[pri:0, instance:PlayWright_11_09_2025.SampleTest@6d763516]" started-at="2025-11-03T10:58:48 IST" name="setUp" finished-at="2025-11-03T10:59:03 IST" duration-ms="15894" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method signature="sampleLoginTest()[pri:0, instance:PlayWright_11_09_2025.SampleTest@6d763516]" started-at="2025-11-03T10:59:03 IST" name="sampleLoginTest" finished-at="2025-11-03T11:00:25 IST" duration-ms="81584" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- sampleLoginTest -->
+        <test-method is-config="true" signature="tearDown()[pri:0, instance:PlayWright_11_09_2025.SampleTest@6d763516]" started-at="2025-11-03T11:00:25 IST" name="tearDown" finished-at="2025-11-03T11:00:36 IST" duration-ms="11282" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- PlayWright_11_09_2025.SampleTest -->
+    </test> <!-- Default test -->
+  </suite> <!-- Default suite -->
+</testng-results>
