@@ -1,4 +1,4 @@
-package PlayWright_11_09_2025;
+package DMT_25K_JIOPAY_BBPS;
 
 import org.testng.ITestContext;
 import org.testng.ITestListener;

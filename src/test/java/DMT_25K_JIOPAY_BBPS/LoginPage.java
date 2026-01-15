@@ -1,4 +1,4 @@
-package PlayWright_11_09_2025;
+package DMT_25K_JIOPAY_BBPS;
 import com.microsoft.playwright.Page;
 public class LoginPage {
     private Page page;
