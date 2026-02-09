@@ -1,25 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2025-11-03T10:58:47 IST" name="Default suite" finished-at="2025-11-03T11:00:36 IST" duration-ms="108889">
+  <suite started-at="2025-12-26T16:44:55 IST" name="Default suite" finished-at="2025-12-26T16:45:14 IST" duration-ms="18917">
     <groups>
     </groups>
-    <test started-at="2025-11-03T10:58:47 IST" name="Default test" finished-at="2025-11-03T11:00:36 IST" duration-ms="108889">
-      <class name="PlayWright_11_09_2025.SampleTest">
-        <test-method is-config="true" signature="setUp()[pri:0, instance:PlayWright_11_09_2025.SampleTest@6d763516]" started-at="2025-11-03T10:58:48 IST" name="setUp" finished-at="2025-11-03T10:59:03 IST" duration-ms="15894" status="PASS">
+    <test started-at="2025-12-26T16:44:55 IST" name="Default test" finished-at="2025-12-26T16:45:14 IST" duration-ms="18917">
+      <class name="Tests.TokenApiTest">
+        <test-method signature="generateToken()[pri:0, instance:Tests.TokenApiTest@294425a7]" started-at="2025-12-26T16:44:55 IST" name="generateToken" finished-at="2025-12-26T16:45:14 IST" duration-ms="18706" status="FAIL">
+          <exception class="com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException">
+            <message>
+              <![CDATA[Unrecognized field "message" (class pojo.TokenResponse), not marked as ignorable (2 known properties: "succeeded", "data"])
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 30] (through reference chain: pojo.TokenResponse["message"])]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException: Unrecognized field "message" (class pojo.TokenResponse), not marked as ignorable (2 known properties: "succeeded", "data"])
+ at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 30] (through reference chain: pojo.TokenResponse["message"])
+at com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException.from(UnrecognizedPropertyException.java:61)
+at com.fasterxml.jackson.databind.DeserializationContext.handleUnknownProperty(DeserializationContext.java:1153)
+at com.fasterxml.jackson.databind.deser.std.StdDeserializer.handleUnknownProperty(StdDeserializer.java:2241)
+at com.fasterxml.jackson.databind.deser.BeanDeserializerBase.handleUnknownProperty(BeanDeserializerBase.java:1793)
+at com.fasterxml.jackson.databind.deser.BeanDeserializerBase.handleUnknownVanilla(BeanDeserializerBase.java:1771)
+at com.fasterxml.jackson.databind.deser.BeanDeserializer.vanillaDeserialize(BeanDeserializer.java:316)
+at com.fasterxml.jackson.databind.deser.BeanDeserializer.deserialize(BeanDeserializer.java:177)
+at com.fasterxml.jackson.databind.deser.DefaultDeserializationContext.readRootValue(DefaultDeserializationContext.java:342)
+at com.fasterxml.jackson.databind.ObjectMapper._readMapAndClose(ObjectMapper.java:4905)
+at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3848)
+at com.fasterxml.jackson.databind.ObjectMapper.readValue(ObjectMapper.java:3816)
+at Tests.TokenApiTest.generateToken(TokenApiTest.java:38)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:568)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:686)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:992)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+at org.testng.TestRunner.privateRun(TestRunner.java:739)
+at org.testng.TestRunner.run(TestRunner.java:614)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- com.fasterxml.jackson.databind.exc.UnrecognizedPropertyException -->
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- setUp -->
-        <test-method signature="sampleLoginTest()[pri:0, instance:PlayWright_11_09_2025.SampleTest@6d763516]" started-at="2025-11-03T10:59:03 IST" name="sampleLoginTest" finished-at="2025-11-03T11:00:25 IST" duration-ms="81584" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- sampleLoginTest -->
-        <test-method is-config="true" signature="tearDown()[pri:0, instance:PlayWright_11_09_2025.SampleTest@6d763516]" started-at="2025-11-03T11:00:25 IST" name="tearDown" finished-at="2025-11-03T11:00:36 IST" duration-ms="11282" status="PASS">
-          <reporter-output>
-          </reporter-output>
-        </test-method> <!-- tearDown -->
-      </class> <!-- PlayWright_11_09_2025.SampleTest -->
+        </test-method> <!-- generateToken -->
+      </class> <!-- Tests.TokenApiTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

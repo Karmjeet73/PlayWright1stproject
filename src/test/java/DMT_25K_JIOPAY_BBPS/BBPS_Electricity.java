@@ -1,6 +1,8 @@
-package PlayWright_11_09_2025;
+package DMT_25K_JIOPAY_BBPS;
 
 import com.microsoft.playwright.Page;
+
+import java.util.Arrays;
 
 public class BBPS_Electricity {
     private Page page;
@@ -18,8 +20,6 @@ public class BBPS_Electricity {
     private String Instant_Radio_Button = "//input[@id='ContentPlaceHolder1_rbtn_InstantPayment']";
     private String PayButton = "#ContentPlaceHolder1_btn_FundTransfer";
     private String OkButton = "//*[@id='alertify-ok']";
-//    private String MyDashBoard="//*[@id=\"MainMenu\"]/ul/li[1]/a";
-//    private String MyDashBoard2="//*[@id=\"MainMenu:submenu:2\"]/li[2]/a";
 
     public BBPS_Electricity(Page page) {
         this.page = page;
@@ -33,33 +33,55 @@ public class BBPS_Electricity {
         page.waitForSelector(bbpsAdhoc);
         page.click(bbpsAdhoc);
         page.click(Electricity);
-//        page.click(Elect_Selection);
     }
 
-    public void performTransaction(String billerName, String accountNumber, String depositerName, String depositerMobile) {
-        System.out.println("Processing biller: " + billerName);
+    // --- Dynamic Transaction Method ---
+    // Example input:
+    // new String[] {"TORRENT POWER", "12345678", "Ahmedabad", "Vikas", "9999999999"}
+    public void performTransactionDynamic(String[] data) {
+        System.out.println("Processing: " + Arrays.toString(data));
 
-        // ---------------- HYBRID Transaction ----------------
+        String billerName = data[0];
+        String accountNumber = data[1];
+        String cityName = data.length > 4 ? data[2] : null;
+        String depositerName = data.length > 4 ? data[3] : data[2];
+        String depositerMobile = data.length > 4 ? data[4] : data[3];
+
+        // --- Select Biller ---
         page.click(Elect_Selection);
         page.click("//li[contains(text(),'" + billerName + "')]");
+
+        // --- Fill Account Number ---
         page.fill(ConsumerNumber, accountNumber);
+
+        // --- Select City (Dropdown) ---
+        if (cityName != null) {
+            System.out.println("Selecting city: " + cityName);
+            page.selectOption("#ContentPlaceHolder1_ddlCity", new String[]{cityName});
+        }
+
+        // --- Fill Depositor Info ---
         page.fill(DepositerName1, depositerName);
         page.fill(DepositerMobile1, depositerMobile);
+
+        // --- Hybrid Transaction ---
         page.click(Submit);
         page.click(Hybrid_RadioButton);
         page.click(PayButton);
-
         page.waitForSelector(OkButton);
         page.click(OkButton);
 
-        page.waitForTimeout(3000); // wait 3s before next transaction
+        page.waitForTimeout(2000);
+
+        // --- Instant Transaction ---
         page.click(Elect_Selection);
-
-        // ---------------- INSTANT Transaction ----------------
-
         page.click("//li[contains(text(),'" + billerName + "')]");
-
         page.fill(ConsumerNumber, accountNumber);
+
+        if (cityName != null) {
+            page.selectOption("#ContentPlaceHolder1_ddlCity", new String[]{cityName});
+        }
+
         page.fill(DepositerName1, depositerName);
         page.fill(DepositerMobile1, depositerMobile);
         page.click(Submit);
@@ -67,10 +89,6 @@ public class BBPS_Electricity {
         page.click(PayButton);
         page.waitForSelector(OkButton);
         page.click(OkButton);
-//        page.hover(MyDashBoard);
-//        page.click(MyDashBoard);
-//        page.click(MyDashBoard2);
 
-
-    }
-}
+        page.waitForTimeout(2000);
+    }}

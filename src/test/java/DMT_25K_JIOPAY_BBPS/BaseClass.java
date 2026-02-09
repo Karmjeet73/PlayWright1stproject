@@ -1,18 +1,15 @@
-package PlayWright_11_09_2025;
+package DMT_25K_JIOPAY_BBPS;
 
 import com.microsoft.playwright.*;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-
 import java.awt.*;
 import java.nio.file.Paths;
-
 public class BaseClass {
     protected Playwright playwright;
     protected Browser browser;
     protected BrowserContext context;
     protected Page page;
-
     @BeforeMethod
     public void setUp() {
         playwright = Playwright.create();
@@ -29,12 +26,11 @@ public class BaseClass {
         Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
         page.setViewportSize(screenSize.width, screenSize.height);
     }
-
-    @AfterMethod
+ @AfterMethod
     public void tearDown() {
         try {
             // wait for 10 seconds before closing
-            Thread.sleep(100000);
+            Thread.sleep(1000);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
