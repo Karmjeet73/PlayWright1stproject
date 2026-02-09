@@ -1,22 +1,22 @@
 package DMT_25K_JIOPAY_BBPS;
 
 import org.testng.annotations.Test;
+//import utils.ConfigReader;
 
 public class TestRunner extends BaseClass {
 
     @Test
     public void sampleLoginTest() throws InterruptedException {
 
-        // Step 1: Login
-        LoginPage loginPage = new LoginPage(page);
-        loginPage.login("swiftdemo", "Merc@123");
-        page.waitForTimeout(2000);
-        Jiopay_MoneyTransfer jpm = new Jiopay_MoneyTransfer(page);
-        jpm.goToMoneyTransfer();
-        Thread.sleep(2000);
-        Thread.sleep(4000);
-        jpm.Transaction("200");
+        String username = ConfigReader.get("username");
+        String password = ConfigReader.get("password");
 
-        
+        LoginPage loginPage = new LoginPage(page);
+        loginPage.login(username, password);
+
+        page.waitForTimeout(2000);
+
+        Education_Payment_Gateway EPG = new Education_Payment_Gateway(page);
+        EPG.completeEducationPayment();
     }
 }

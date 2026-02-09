@@ -30,7 +30,7 @@ public class BaseClass {
     public void tearDown() {
         try {
             // wait for 10 seconds before closing
-            Thread.sleep(100000);
+            Thread.sleep(1000);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
